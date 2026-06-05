@@ -944,6 +944,11 @@ class TaterTalkUI:
                 ui.label(level_text)
     
     async def do_memory_update(self):
+        # indicate that process is finished
+        self.dialog_context_display.clear()
+        with self.dialog_context_display, ui.card():
+            ui.label("Updating memory...")
+        self.dialog_context_display.open()
         # wait until we are connected to the client
         await ui.context.client.connected()
         # tell state manager to update memory, ensuring all levels are within limits
