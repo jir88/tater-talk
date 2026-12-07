@@ -1,12 +1,16 @@
 import json
 import uuid
+from typing import Literal
 
-from nicegui import app, binding, ui, events, elements, ElementFilter
-from typing import List, Literal
-
+from nicegui import ElementFilter, app, binding, elements, events, ui
+from root_cellar.entity import Entity, JSONEntityManager
 from root_cellar.llm import OpenAILLM
-from root_cellar.entity import JSONEntityManager, Entity
-from root_cellar.manager import ChatThread, StructuredHierarchicalMemory, StructuredHierarchicalManager
+from root_cellar.manager import (
+    ChatThread,
+    StructuredHierarchicalManager,
+    StructuredHierarchicalMemory,
+)
+
 
 class TaterTalkUI:
     # make UI settings into bindable properties to make updates more efficient
@@ -54,7 +58,7 @@ class TaterTalkUI:
         # scroll area to put the messages in
         self.message_container:elements.scroll_area.ScrollArea = None
         # list of chat messages in case we need to mess with them
-        self.chat_message_list:List[elements.chat_message.ChatMessage] = []
+        self.chat_message_list:list[elements.chat_message.ChatMessage] = []
         # text area for manually editing chat messages
         self.ta_manual_chat_edit:elements.textarea.Textarea = None
         # text input containing the user's message
